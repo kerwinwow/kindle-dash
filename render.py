@@ -22,8 +22,12 @@ def fetch(sym):
     r = json.load(urllib.request.urlopen(req, timeout=20))["chart"]["result"][0]
     m = r["meta"]
     closes = [c for c in r["indicators"]["quote"][0]["close"] if c is not None]
-    return {"price": m["regularMarketPrice"], "prev": m.get("chartPreviousClose") or closes[-2],
-            "prev_day": closes[-2] if len(closes) > 1 else m["regularMarketPrice"],
+    price = m["regularMarketPrice"]
+    # The latest daily bar can be missing/None; make sure the series ends at the current price
+    if not closes or abs(closes[-1] - price) > 1e-6 * price:
+        closes.append(price)
+    return {"price": price,
+            "prev_day": closes[-2] if len(closes) > 1 else price,
             "cur": m.get("currency", ""), "series": closes, "time": m.get("regularMarketTime")}
 
 def sample(sym):
