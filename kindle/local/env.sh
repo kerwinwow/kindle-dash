@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # kindle-dash config for Kai's Kindle Paperwhite 10th gen (fridge, on battery)
 export WIFI_TEST_IP=${WIFI_TEST_IP:-1.1.1.1}
-# "Balanced": refresh at :05 and :35, 07:05-21:35 London time, every day
-export REFRESH_SCHEDULE=${REFRESH_SCHEDULE:-"5,35 7-21 * * *"}
+# "Balanced": refresh at :05 and :35, 05:05-22:35 London time, every day
+export REFRESH_SCHEDULE=${REFRESH_SCHEDULE:-"5,35 5-22 * * *"}
 export TIMEZONE=${TIMEZONE:-"Europe/London"}
 # Full (flashing) refresh every 4th update to clear ghosting
 export FULL_DISPLAY_REFRESH_RATE=${FULL_DISPLAY_REFRESH_RATE:-4}

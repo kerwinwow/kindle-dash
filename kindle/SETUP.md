@@ -16,8 +16,8 @@
 6. 開 KUAL → kindle-dash → Start。
 
 ## 3. 排程（平衡）
-- Kindle：每日 07:05 至 21:35，每 30 分鐘下載一次（:05 及 :35），晚上顯示休眠畫面並保持 suspend。
-- 伺服器：GitHub Actions 每 15 分鐘產生新圖（05:00–22:59 UTC，涵蓋英國夏令時間）。
+- Kindle：每日 05:05 至 22:35，每 30 分鐘下載一次（:05 及 :35），晚上顯示休眠畫面並保持 suspend。
+- 伺服器：GitHub Actions 每 15 分鐘產生新圖（04:00–22:59 UTC，涵蓋英國夏令時間）。
 
 ## 4. 已知風險 / 待測
 - kindle-dash 作者只在 Kindle 4 測試過。它的 `dash.sh` 用 `/sys/devices/platform/mxc_rtc.0/wakeup_enable` 設定喚醒，PW4 未必有這個路徑。
