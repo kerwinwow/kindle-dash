@@ -1,7 +1,7 @@
 name: Render Kindle dashboard
 on:
   schedule:
-    - cron: "*/20 6-22 * * *"   # every 20 min, 06:00-22:59 UTC (GitHub cron can run late)
+    - cron: "*/15 5-22 * * *"   # every 15 min, 05:00-22:59 UTC (covers BST); GitHub cron can run late
   workflow_dispatch:
 permissions:
   contents: write
