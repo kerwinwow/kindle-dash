@@ -92,7 +92,7 @@ def main():
     img = Image.new("L", (W, H), 255); d = ImageDraw.Draw(img)
     now = datetime.datetime.now(ZoneInfo("Europe/London"))
     d.text((40, 40), "Today", font=f(BOLD, 56), fill=0)
-    d.text((W - 40, 52), now.strftime("%a %d %b %Y  %H:%M"), font=f(FONT, 40), fill=0, anchor="ra")
+    d.text((W - 40, 52), now.strftime("%a %d %b %Y"), font=f(FONT, 40), fill=0, anchor="ra")
     d.line([(40, 130), (W - 40, 130)], fill=0, width=3)
     try: wx = sample_weather() if use_sample else fetch_weather()
     except Exception as e: wx = None
@@ -104,7 +104,7 @@ def main():
         except Exception as e:
             d.text((70, y + 40), f"{short}: data error ({type(e).__name__})", font=f(FONT, 36), fill=0); y += 430; continue
         card(d, y, 400, short, name, q); y += 430
-    foot = "SAMPLE DATA — layout test" if use_sample else "Yahoo Finance (delayed) · updated " + now.strftime("%H:%M %Z")
+    foot = "SAMPLE DATA — layout test" if use_sample else "Prices: Yahoo Finance (delayed) · Weather: Open-Meteo · updated " + now.strftime("%H:%M %Z")
     d.text((W // 2, H - 60), foot, font=f(FONT, 28), fill=90, anchor="mm")
     img.save(out)
 
